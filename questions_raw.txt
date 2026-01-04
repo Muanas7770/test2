@@ -1,0 +1,1075 @@
+# 100 MCQ Questions - Software Testing  
+ 
+## Table of Contents  
+1. [General Introduction to Software Testing (Q1 -Q15)](#section -1) 
+2. [Testing Objectives & Fundamentals (Q16 -Q25)](#section -2) 
+3. [Errors, Defects, and Failures (Q26 -Q35)](#section -3) 
+4. [Testing Types & Approaches (Q36 -Q50)](#section -4) 
+5. [Test Cases & Design (Q51 -Q60)](#section -5) 
+6. [Software Testing Life Cycle - STLC (Q61 -Q70)](#section -6) 
+7. [Control Flow & White Box Testing (Q71 -Q75)](#section -7) 
+8. [Static Testing & Techniques (Q76 -Q85)](#section -8) 
+9. [Dynamic Testing (Q86 -Q92)](#section -9) 
+10. [Test Management (Q93 -Q100)](#section -10) 
+ 
+--- 
+ 
+## Section 1: General Introduction to Software Testing (Q1 -Q15)  
+ 
+**Q1. What is software testing?**  
+- A) Only executing the software and checking results  
+- B) The process of evaluating and verifying that a software application works as 
+intended  
+- C) Writing code for applications  
+- D) Designing user interfaces  
+ 
+**Answer: B**  
+ 
+--- 
+ 
+**Q2. Which of the following is NOT an objective of software testing?**  
+- A) Find defects before users encounter them  
+- B) Ensure quality in terms of functionality and performance  
+- C) Increase the cost of software development  
+- D) Validate requirements  
+ 
+**Answer: C**  
+ 
+--- 
+ 
+**Q3. Testing answers which of the following questions?**  
+- A) Does the software do what it is supposed to do? (Validation)  
+- B) Does it do it correctly without failures? (Verification)  
+- C) Both A and B  
+- D) Neither A nor B  
+ 
+**Answer: C**  
+ 
+--- 
+ 
+**Q4. Which statement about testing is INCORRECT?**  
+- A) Testing only consists of running tests and checking results  
+- B) Testing includes test planning and analyzing  
+- C) Testing includes designing and implementing tests  
+- D) Testing includes reporting test progress  
+ 
+**Answer: A**  
+ 
+--- 
+ 
+**Q5. Software testing evaluates the software by considering which attributes?**  
+- A) Reliability, Scalability, Portability  
+- B) Re -usability, Usability  
+- C) Both A and B  
+- D) Only Reliability and Usability  
+ 
+**Answer: C**  
+ 
+--- 
+ 
+**Q6. What is the primary goal of testing?**  
+- A) To prove the software has no bugs  
+- B) To identify defects and reduce the risk of failures  
+- C) To delay the project timeline  
+- D) To increase development costs  
+ 
+**Answer: B**  
+ 
+--- 
+ 
+**Q7. Which of the following is a typical objective of testing?**  
+- A) To evaluate work products such as requirements and design  
+- B) To verify all specified requirements have been fulfilled  
+- C) To reduce the level of risk of insufficient software quality  
+- D) All of the above  
+ 
+**Answer: D**  
+ 
+--- 
+ 
+**Q8. Testing may be required to meet:**  
+- A) Contractual requirements  
+- B) Legal requirements  
+- C) Industry -specific standards  
+- D) All of the above  
+ 
+**Answer: D**  
+ 
+--- 
+ 
+**Q9. What does "validation" mean in testing?**  
+- A) Checking if the software meets business and user expectations  
+- B) Building the software correctly  
+- C) Debugging the code  
+- D) Writing test cases  
+ 
+**Answer: A**  
+ 
+--- 
+ 
+**Q10. What does "verification" mean in testing?**  
+- A) Checking if software does what it should do correctly and consistently  
+- B) Running user acceptance tests  
+- C) Deploying software to production  
+- D) Writing requirements  
+ 
+**Answer: A**  
+ 
+--- 
+ 
+**Q11. A common misperception about testing is:**  
+- A) It includes test planning  
+- B) It only consists of running tests  
+- C) It involves many activities  
+- D) It requires test design  
+ 
+**Answer: B**  
+ 
+--- 
+ 
+**Q12. Which is NOT part of the test process?**  
+- A) Test planning  
+- B) Test execution  
+- C) Software development  
+- D) Reporting test results  
+ 
+**Answer: C**  
+ 
+--- 
+ 
+**Q13. What is one benefit of testing before deployment?**  
+- A) Prevent costly errors after release  
+- B) Increase the number of bugs  
+- C) Slow down development  
+- D) Eliminate all testing needs  
+ 
+**Answer: A**  
+ 
+--- 
+ 
+**Q14. Testing helps ensure a product is:**  
+- A) Reliable and secure  
+- B) Meets user requirements  
+- C) Released on time  
+- D) Both A and B  
+ 
+**Answer: D**  
+ 
+--- 
+ 
+**Q15. Which attribute is NOT typically evaluated in software testing?**  
+- A) Scalability  
+- B) Developer salary  
+- C) Portability  
+- D) Usability  
+ 
+**Answer: B**  
+ 
+--- 
+ 
+## Section 2: Testing Objectives & Fundamentals (Q16 -Q25)  
+ 
+**Q16. What is the difference between testing and debugging?**  
+- A) Testing finds failures; debugging fixes defects  
+- B) Testing and debugging are the same  
+- C) Debugging finds failures; testing fixes them  
+- D) Neither finds nor fixes issues  
+ 
+**Answer: A**  
+ 
+--- 
+ 
+**Q17. Who is typically responsible for debugging?**  
+- A) Testers  
+- B) Developers  
+- C) Project managers  
+- D) End users  
+ 
+**Answer: B**  
+ 
+--- 
+ 
+**Q18. In Agile development, testers may be involved in:**  
+- A) Only test execution  
+- B) Debugging and component testing  
+- C) Only documentation  
+- D) None of the above  
+ 
+**Answer: B**  
+ 
+--- 
+ 
+**Q19. Confirmation testing is performed:**  
+- A) After debugging to check if fixes resolved defects  
+- B) Before any testing begins  
+- C) Only by developers  
+- D) To create new bugs  
+ 
+**Answer: A**  
+ 
+--- 
+ 
+**Q20. Why is testing necessary?**  
+- A) To reduce risk of failure during operation  
+- B) To meet contractual or legal requirements  
+- C) To improve software quality  
+- D) All of the above  
+ 
+**Answer: D**  
+ 
+--- 
+ 
+**Q21. Having testers involved in requirements reviews can:**  
+- A) Detect defects early in requirements  
+- B) Increase development time unnecessarily  
+- C) Create more bugs  
+- D) Eliminate the need for testing  
+ 
+**Answer: A**  
+ 
+--- 
+ 
+**Q22. Working closely with developers while code is under development:**  
+- A) Increases understanding of code and how to test it  
+- B) Reduces risk of defects  
+- C) Both A and B  
+- D) Has no benefit  
+ 
+**Answer: C**  
+ 
+--- 
+ 
+**Q23. Verifying and validating software prior to release:**  
+- A) Detects failures that might be missed  
+- B) Supports debugging process  
+- C) Increases likelihood software meets stakeholder needs  
+- D) All of the above  
+ 
+**Answer: D**  
+ 
+--- 
+ 
+**Q24. Early defect detection:**  
+- A) Increases rework costs  
+- B) Reduces rework costs  
+- C) Has no impact on costs  
+- D) Only benefits small projects  
+ 
+**Answer: B**  
+ 
+--- 
+ 
+**Q25. Testing contributions to success include:**  
+- A) Detecting design defects early  
+- B) Improving understanding between testers and developers  
+- C) Supporting stakeholder decision -making  
+- D) All of the above  
+ 
+**Answer: D**  
+ 
+--- 
+ 
+## Section 3: Errors, Defects, and Failures (Q26 -Q35)  
+ 
+**Q26. What is an ERROR in software testing?**  
+- A) A problem in the code  
+- B) A human mistake made during development  
+- C) When software crashes  
+- D) A test case failure  
+ 
+**Answer: B**  
+ 
+--- 
+ 
+**Q27. What is a DEFECT?**  
+- A) A human mistake  
+- B) An imperfection in the software arising from an error  
+- C) When software behaves unexpectedly during execution  
+- D) A successful test  
+ 
+**Answer: B**  
+ 
+--- 
+ 
+**Q28. What is a FAILURE?**  
+- A) A mistake made by a developer  
+- B) A bug in the code  
+- C) When software behaves unexpectedly during execution  
+- D) A requirement document  
+ 
+**Answer: C**  
+ 
+--- 
+ 
+**Q29. A defect is also called:**  
+- A) Bug  
+- B) Fault  
+- C) Both A and B  
+- D) Error  
+ 
+**Answer: C**  
+ 
+--- 
+ 
+**Q30. What causes a failure?**  
+- A) When a defect is triggered during runtime  
+- B) Poor project planning  
+- C) Lack of testers  
+- D) User mistakes only  
+ 
+**Answer: A**  
+ 
+--- 
+ 
+**Q31. The sequence from mistake to failure is:**  
+- A) Error â†’ Defect â†’ Failure  
+- B) Failure â†’ Defect â†’ Error  
+- C) Defect â†’ Error â†’ Failure  
+- D) Error â†’ Failure â†’ Defect  
+ 
+**Answer: A**  
+ 
+--- 
+ 
+**Q32. Example: Developer misunderstands a formula - this is an:**  
+- A) Error  
+- B) Defect  
+- C) Failure  
+- D) Bug  
+ 
+**Answer: A**  
+ 
+--- 
+ 
+**Q33. Example: Incorrect code implements wrong formula - this is a:**  
+- A) Error  
+- B) Defect  
+- C) Failure  
+- D) Verification  
+ 
+**Answer: B**  
+ 
+--- 
+ 
+**Q34. Example: Application gives wrong output when run - this is a:**  
+- A) Error  
+- B) Defect  
+- C) Failure  
+- D) Validation  
+ 
+**Answer: C**  
+ 
+--- 
+ 
+**Q35. Where can defects occur?**  
+- A) Requirements, database, code  
+- B) Design documents  
+- C) Configuration files  
+- D) All of the above  
+ 
+**Answer: D**  
+ 
+--- 
+ 
+## Section 4: Testing Types & Approaches (Q36 -Q50)  
+ 
+**Q36. Manual testing is:**  
+- A) Checking functionality without automation tools  
+- B) Always faster than automated testing  
+- C) Not useful in modern development  
+- D) Only for mobile applications  
+ 
+**Answer: A**  
+ 
+--- 
+ 
+**Q37. White box testing is also called:**  
+- A) Glass testing or open box testing  
+- B) Black box testing  
+- C) User testing  
+- D) Acceptance testing  
+ 
+**Answer: A**  
+ 
+--- 
+ 
+**Q38. In white box testing, the tester needs:**  
+- A) No knowledge of code  
+- B) Knowledge of internal working of the code  
+- C) Only user requirements  
+- D) Marketing information  
+ 
+**Answer: B**  
+ 
+--- 
+ 
+**Q39. Main objectives of white box testing include:**  
+- A) Code coverage  
+- B) Error detection  
+- C) Optimization  
+- D) All of the above  
+ 
+**Answer: D**  
+ 
+--- 
+ 
+**Q40. Which is a white box testing technique?**  
+- A) Statement coverage  
+- B) Branch coverage  
+- C) Path coverage  
+- D) All of the above  
+ 
+**Answer: D**  
+ 
+--- 
+ 
+**Q41. In black box testing, the tester:**  
+- A) Knows only inputs and expected outputs  
+- B) Examines the programming code  
+- C) Must be a developer  
+- D) Needs source code access  
+ 
+**Answer: A**  
+ 
+--- 
+ 
+**Q42. Advantage of black box testing:**  
+- A) Tester doesn't need programming skills  
+- B) Tests from user's point of view  
+- C) Test cases are easily repeatable  
+- D) All of the above  
+ 
+**Answer: D**  
+ 
+--- 
+ 
+**Q43. Disadvantage of black box testing:**  
+- A) Possibility of repeating tests  
+- B) Difficult without clear specifications  
+- C) Some programs may not be tested  
+- D) All of the above  
+ 
+**Answer: D**  
+ 
+--- 
+ 
+**Q44. Gray box testing is:**  
+- A) Combination of black box and white box testing  
+- B) Only for mobile apps  
+- C) Same as black box testing  
+- D) Not a real testing type  
+ 
+**Answer: A**  
+ 
+--- 
+ 
+**Q45. In gray box testing, internal structure is:**  
+- A) Fully known  
+- B) Partially known  
+- C) Unknown  
+- D) Not relevant  
+ 
+**Answer: B**  
+ 
+--- 
+ 
+**Q46. Gray box testing commonly focuses on:**  
+- A) Context -specific errors in web systems  
+- B) Only database issues  
+- C) Hardware problems  
+- D) Network speed  
+ 
+**Answer: A**  
+ 
+--- 
+ 
+**Q47. An objective of gray box testing is:**  
+- A) Combine advantages of black and white box testing  
+- B) Improve overall product quality  
+- C) Test from user point of view  
+- D) All of the above  
+ 
+**Answer: D**  
+ 
+--- 
+ 
+**Q48. Loop testing in white box includes testing:**  
+- A) Simple loops  
+- B) Nested loops  
+- C) Concatenated loops  
+- D) All of the above  
+ 
+**Answer: D**  
+ 
+--- 
+ 
+**Q49. For simple loops, you should test:**  
+- A) Skip loop entirely  
+- B) Go once, twice through loop  
+- C) Go n -1, n, n+1 times if max=n  
+- D) All of the above  
+ 
+**Answer: D**  
+ 
+--- 
+ 
+**Q50. Which is NOT a manual testing type?**  
+- A) White box testing  
+- B) Black box testing  
+- C) Automated regression testing  
+- D) Gray box testing  
+ 
+**Answer: C**  
+ 
+--- 
+ 
+## Section 5: Test Cases & Design (Q51 -Q60)  
+ 
+**Q51. A test scenario is:**  
+- A) A specific possibility to check functionality  
+- B) Same as a test case  
+- C) Not needed in testing  
+- D) Only for unit testing  
+ 
+**Answer: A**  
+ 
+--- 
+ 
+**Q52. For "Check login functionality", which is a test case?**  
+- A) Check response on valid credentials  
+- B) Check response on invalid credentials  
+- C) Check response on empty values  
+- D) All of the above  
+ 
+**Answer: D**  
+ 
+--- 
+ 
+**Q53. Test steps are:**  
+- A) Specific actions to execute the test case  
+- B) Optional in testing  
+- C) Only for automated tests  
+- D) Same as expected results  
+ 
+**Answer: A**  
+ 
+--- 
+ 
+**Q54. Pre -conditions are:**  
+- A) Conditions that must be met before test execution  
+- B) Same as post -conditions  
+- C) Not important  
+- D) Only for system testing  
+ 
+**Answer: A**  
+ 
+--- 
+ 
+**Q55. Post -conditions are:**  
+- A) State of system after test execution  
+- B) Same as pre -conditions  
+- C) Not documented  
+- D) Only for integration testing  
+ 
+**Answer: A**  
+ 
+--- 
+ 
+**Q56. A test case is marked as PASSED when:**  
+- A) Actual result equals expected result  
+- B) Actual result differs from expected result  
+- C) No test steps executed  
+- D) Developer approves it  
+ 
+**Answer: A**  
+ 
+--- 
+ 
+**Q57. First step in designing test cases:**  
+- A) Understand requirements  
+- B) Write code  
+- C) Deploy software  
+- D) Train users  
+ 
+**Answer: A**  
+ 
+--- 
+ 
+**Q58. Equivalence Partitioning involves:**  
+- A) Dividing inputs into valid/invalid partitions  
+- B) Testing all possible inputs  
+- C) Only testing valid inputs  
+- D) Ignoring boundary values  
+ 
+**Answer: A**  
+ 
+--- 
+ 
+**Q59. Boundary Value Analysis tests:**  
+- A) At edges: min, max, just inside/outside  
+- B) Only middle values  
+- C) Random values  
+- D) Only invalid values  
+ 
+**Answer: A**  
+ 
+--- 
+ 
+**Q60. Decision Table technique is used for:**  
+- A) Combining multiple conditions logically  
+- B) Only binary decisions  
+- C) Testing loops  
+- D) Performance testing  
+ 
+**Answer: A**  
+ 
+--- 
+ 
+## Section 6: Software Testing Life Cycle - STLC (Q61 -Q70)  
+ 
+**Q61. STLC stands for:**  
+- A) Software Testing Life Cycle  
+- B) System Testing Life Cycle  
+- C) Simple Testing Life Cycle  
+- D) Standard Testing Life Cycle  
+ 
+**Answer: A**  
+ 
+--- 
+ 
+**Q62. How many main phases are in STLC?**  
+- A) 4 
+- B) 5 
+- C) 6 
+- D) 7 
+ 
+**Answer: C**  
+ 
+--- 
+ 
+**Q63. The first phase of STLC is:**  
+- A) Requirement Analysis  
+- B) Test Planning  
+- C) Test Execution  
+- D) Test Closure  
+ 
+**Answer: A**  
+ 
+--- 
+ 
+**Q64. What is the goal of Requirement Analysis phase?**  
+- A) Understand expected output from product  
+- B) Identify blind spots in specifications  
+- C) Determine automated testing feasibility  
+- D) All of the above  
+ 
+**Answer: D**  
+ 
+--- 
+ 
+**Q65. Test Planning phase aims to:**  
+- A) Create a plan for testing activities  
+- B) Estimate time and efforts  
+- C) Select appropriate tools  
+- D) All of the above  
+ 
+**Answer: D**  
+ 
+--- 
+ 
+**Q66. Deliverable of Test Planning phase includes:**  
+- A) Test strategy  
+- B) Risk analysis  
+- C) Effort estimation  
+- D) All of the above  
+ 
+**Answer: D**  
+ 
+--- 
+ 
+**Q67. Test Case Development phase deliverables include:**  
+- A) Test cases and test data  
+- B) Defect reports  
+- C) Test metrics  
+- D) Environment setup  
+ 
+**Answer: A**  
+ 
+--- 
+ 
+**Q68. In Test Execution phase, you should:**  
+- A) Execute tests as specified in test plan  
+- B) Log defects  
+- C) Retest defective modules  
+- D) All of the above  
+ 
+**Answer: D**  
+ 
+--- 
+ 
+**Q69. The last phase of STLC is:**  
+- A) Test Planning  
+- B) Test Execution  
+- C) Test Closure  
+- D) Test Design  
+ 
+**Answer: C**  
+ 
+--- 
+ 
+**Q70. Test Closure phase deliverables include:**  
+- A) Test metrics  
+- B) Test closure report  
+- C) Both A and B  
+- D) Test cases  
+ 
+**Answer: C**  
+ 
+--- 
+ 
+## Section 7: Control Flow & White Box Testing (Q71 -Q75)  
+ 
+**Q71. Control flow graph (CFG) is used in:**  
+- A) White box testing  
+- B) Black box testing  
+- C) User acceptance testing  
+- D) Performance testing  
+ 
+**Answer: A**  
+ 
+--- 
+ 
+**Q72. Elements of control flow graph include:**  
+- A) Statement nodes  
+- B) Predicate nodes  
+- C) Edges showing flow of control  
+- D) All of the above  
+ 
+**Answer: D**  
+ 
+--- 
+ 
+**Q73. Statement coverage means:**  
+- A) Execute each statement at least once  
+- B) Execute each branch twice  
+- C) Test all loops  
+- D) Test only error paths  
+ 
+**Answer: A**  
+ 
+--- 
+ 
+**Q74. Branch coverage requires:**  
+- A) Testing true and false branches of decisions  
+- B) Only testing true branches  
+- C) Ignoring loop conditions  
+- D) Testing only main path  
+ 
+**Answer: A**  
+ 
+--- 
+ 
+**Q75. Branch coverage implies statement coverage because:**  
+- A) Modern languages have no goto statements  
+- B) Branches include all statements  
+- C) It's the same thing  
+- D) Statement coverage is obsolete  
+ 
+**Answer: A**  
+ 
+--- 
+ 
+## Section 8: Static Testing & Techniques (Q76 -Q85)  
+ 
+**Q76. Static testing involves:**  
+- A) Evaluating work products without executing code  
+- B) Running the software  
+- C) Performance testing  
+- D) Load testing  
+ 
+**Answer: A**  
+ 
+--- 
+ 
+**Q77. Goal of static testing is to:**  
+- A) Find defects early to reduce cost and risk  
+- B) Execute all test cases  
+- C) Deploy software  
+- D) Train users  
+ 
+**Answer: A**  
+ 
+--- 
+ 
+**Q78. Static testing techniques include:**  
+- A) Reviews and walkthroughs  
+- B) Inspections  
+- C) Static analysis tools  
+- D) All of the above  
+ 
+**Answer: D**  
+ 
+--- 
+ 
+**Q79. What can be tested statically?**  
+- A) Requirements and design documents  
+- B) Source code  
+- C) Test cases  
+- D) All of the above  
+ 
+**Answer: D**  
+ 
+--- 
+ 
+**Q80. An informal review is:**  
+- A) Unstructured peer feedback  
+- B) Highly formal with checklists  
+- C) Always automated  
+- D) Not part of static testing  
+ 
+**Answer: A**  
+ 
+--- 
+ 
+**Q81. A formal review includes:**  
+- A) Planned, documented reviews with agenda  
+- B) Defined roles and exit criteria  
+- C) Meeting minutes and defect list  
+- D) All of the above  
+ 
+**Answer: D**  
+ 
+--- 
+ 
+**Q82. Inspection is:**  
+- A) Highly formal review with defined steps  
+- B) Informal chat  
+- C) Only for code  
+- D) Not a static technique  
+ 
+**Answer: A**  
+ 
+--- 
+ 
+**Q83. Walkthrough is:**  
+- A) Author -led tour of work product  
+- B) Automated testing  
+- C) Performance testing  
+- D) Same as inspection  
+ 
+**Answer: A**  
+ 
+--- 
+ 
+**Q84. Advantage of static testing:**  
+- A) Finds defects early, reducing rework costs  
+- B) Improves code maintainability  
+- C) Enforces standards  
+- D) All of the above  
+ 
+**Answer: D**  
+ 
+--- 
+ 
+**Q85. Disadvantage of static testing:**  
+- A) Time consuming and manual  
+- B) Doesn't find runtime vulnerabilities  
+- C) Requires trained staff  
+- D) All of the above  
+ 
+**Answer: D**  
+ 
+--- 
+ 
+## Section 9: Dynamic Testing (Q86 -Q92)  
+ 
+**Q86. Dynamic testing requires:**  
+- A) Executing the code  
+- B) Only reviewing documents  
+- C) No test data  
+- D) Static analysis  
+ 
+**Answer: A**  
+ 
+--- 
+ 
+**Q87. Types of dynamic testing include:**  
+- A) Unit testing  
+- B) Integration testing  
+- C) System and acceptance testing  
+- D) All of the above  
+ 
+**Answer: D**  
+ 
+--- 
+ 
+**Q88. Unit testing focuses on:**  
+- A) Individual components or functions  
+- B) Complete system  
+- C) User acceptance  
+- D) Integration points  
+ 
+**Answer: A**  
+ 
+--- 
+ 
+**Q89. Integration testing verifies:**  
+- A) Interaction between integrated components  
+- B) Only individual units  
+- C) User interface only  
+- D) Database only  
+ 
+**Answer: A**  
+ 
+--- 
+ 
+**Q90. Acceptance testing validates:**  
+- A) Software against business requirements  
+- B) Code syntax  
+- C) Performance only  
+- D) Security only  
+ 
+**Answer: A**  
+ 
+--- 
+ 
+**Q91. Dynamic testing can be:**  
+- A) Manual or automated  
+- B) Only manual  
+- C) Only automated  
+- D) Neither manual nor automated  
+ 
+**Answer: A**  
+ 
+--- 
+ 
+**Q92. Benefit of dynamic testing:**  
+- A) Detects actual runtime errors  
+- B) Improves performance understanding  
+- C) Validates real -world scenarios  
+- D) All of the above  
+ 
+**Answer: D**  
+ 
+--- 
+ 
+## Section 10: Test Management (Q93 -Q100)  
+ 
+**Q93. Test management is concerned with:**  
+- A) Test resource management  
+- B) Test environment management  
+- C) Both A and B  
+- D) Only documentation  
+ 
+**Answer: C**  
+ 
+--- 
+ 
+**Q94. Key elements of test management include:**  
+- A) Test organization and planning  
+- B) Test monitoring and quality assurance  
+- C) Detailed test design  
+- D) All of the above  
+ 
+**Answer: D**  
+ 
+--- 
+ 
+**Q95. A test manager's responsibilities include:**  
+- A) Making test strategies  
+- B) Interacting with customers on quality  
+- C) Obtaining testing resources  
+- D) All of the above  
+ 
+**Answer: D**  
+ 
+--- 
+ 
+**Q96. Test engineers are responsible for:**  
+- A) Designing test cases  
+- B) Developing test tools  
+- C) Preparing test environment  
+- D) All of the above  
+ 
+**Answer: D**  
+ 
+--- 
+ 
+**Q97. Product risks involve:**  
+- A) Work product failing to satisfy user needs  
+- B) Project delays  
+- C) Budget overruns  
+- D) Staff turnover  
+ 
+**Answer: A**  
+ 
+--- 
+ 
+**Q98. Project risks involve:**  
+- A) Situations negatively affecting project objectives  
+- B) Software not performing intended functions  
+- C) Poor user experience  
+- D) System architecture issues  
+ 
+**Answer: A**  
+ 
+--- 
+ 
+**Q99. Examples of product risks include:**  
+- A) Software might not perform intended functions  
+- B) Insufficient response times  
+- C) Poor user experience  
+- D) All of the above  
+ 
+**Answer: D**  
+ 
+--- 
+ 
+**Q100. Examples of project risks include:**  
+- A) Organizational and political issues  
+- B) Technical and supplier issues  
+- C) Project schedule issues  
+- D) All of the above  
+ 
+**Answer: D**  
+ 
+--- 
+ 
+## Answer Key Summary  
+ 
+| Question | Answer | Question | Answer | Question | Answer | Question | 
+Answer |  
+|---------- |-------- |---------- |-------- |---------- |-------- |---------- |-------- | 
+| Q1       | B      | Q26      | B      | Q51      | A      | Q76      | A      |  
+| Q2       | C      | Q27      | B      | Q52      | D      | Q77      | A      |  
+| Q3       | C      | Q28      | C      | Q53      | A      | Q78      | D      |  
+| Q4       | A      | Q29      | C      | Q54      | A      | Q79      | D      |  
+| Q5       | C      | Q30      | A      | Q55      | A      | Q80      | A      |  
+| Q6       | B      | Q31      | A      | Q56      | A      | Q81      | D      |  
+| Q7       | D      | Q32      | A      | Q57      | A      | Q82      | A      |  
+| Q8       | D      | Q33      | B      | Q58      | A      | Q83      | A      |  
+| Q9       | A      | Q34      | C      | Q59      | A      | Q84      | D      |  
+| Q10      | A      | Q35      | D      | Q60      | A      | Q85      | D      |  
+| Q11      | B      | Q36      | A      | Q61      | A      | Q86      | A      |  
+| Q12      | C      | Q37      | A      | Q62      | C      | Q87      | D      |  
+| Q13      | A      | Q38      | B      | Q63      | A      | Q88      | A      |  
+| Q14      | D      | Q39      | D      | Q64      | D      | Q89      | A      |  
+| Q15      | B      | Q40      | D      | Q65      | D      | Q90      | A      |  
+| Q16      | A      | Q41      | A      | Q66      | D      | Q91      | A      |  
+| Q17      | B      | Q42      | D      | Q67      | A      | Q92      | D      |  
+| Q18      | B      | Q43      | D      | Q68      | D      | Q93      | C      |  
+| Q19      | A      | Q44      | A      | Q69      | C      | Q94      | D      |  
+| Q20      | D      | Q45      | B      | Q70      | C      | Q95      | D      |  
+| Q21      | A      | Q46      | A      | Q71      | A      | Q96      | D      |  
+| Q22      | C      | Q47      | D      | Q72      | D      | Q97      | A      |  
+| Q23      | D      | Q48      | D      | Q73      | A      | Q98      | A      |  
+| Q24      | B      | Q49      | D      | Q74      | A      | Q99      | D      |  
+| Q25      | D      | Q50      | C      | Q75      | A      | Q100     | D      |  
+ 
+--- 
+ 
+**End of Document**  
+*Total Questions: 100*  
+*Organized by: Software Testing Topics*  
+*Format: Multiple Choice (4 options each)*  
+ 

@@ -1,0 +1,680 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>اختبار احترافي في اختبار البرمجيات</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700&family=Space+Grotesk:wght@400;500;600&display=swap"
+      rel="stylesheet"
+    />
+    <style>
+      :root {
+        --bg-dark: #020617;
+        --bg-card: rgba(13, 23, 44, 0.8);
+        --bg-muted: rgba(255, 255, 255, 0.08);
+        --primary: #06b6d4;
+        --accent: #f97316;
+        --success: #22c55e;
+        --error: #ef4444;
+        --text-main: #f8fafc;
+        --text-muted: #cbd5f5;
+        --border-soft: rgba(255, 255, 255, 0.12);
+        --shadow-card: 0 20px 45px rgba(3, 7, 18, 0.55);
+      }
+
+      * {
+        box-sizing: border-box;
+        margin: 0;
+        padding: 0;
+      }
+
+      body {
+        min-height: 100vh;
+        font-family: "Cairo", "Space Grotesk", sans-serif;
+        background: radial-gradient(circle at top right, #0f172a 0%, #020617 55%, #000 100%);
+        color: var(--text-main);
+        overflow-x: hidden;
+        position: relative;
+        padding: 2rem clamp(1rem, 4vw, 4rem) 4rem;
+      }
+
+      body::before,
+      body::after {
+        content: "";
+        position: fixed;
+        z-index: 0;
+        width: 480px;
+        height: 480px;
+        border-radius: 50%;
+        filter: blur(120px);
+        opacity: 0.45;
+      }
+
+      body::before {
+        top: -120px;
+        left: -80px;
+        background: rgba(14, 165, 233, 0.45);
+      }
+
+      body::after {
+        bottom: -160px;
+        right: -60px;
+        background: rgba(249, 115, 22, 0.35);
+      }
+
+      .layout {
+        position: relative;
+        z-index: 1;
+        display: flex;
+        flex-direction: column;
+        gap: 2rem;
+      }
+
+      header.hero {
+        background: linear-gradient(135deg, rgba(8, 47, 73, 0.85), rgba(15, 23, 42, 0.9));
+        border: 1px solid var(--border-soft);
+        border-radius: 32px;
+        padding: clamp(1.5rem, 3vw, 3rem);
+        box-shadow: var(--shadow-card);
+        display: grid;
+        grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+        gap: 2rem;
+      }
+
+      .hero .title {
+        font-size: clamp(2.2rem, 4vw, 3rem);
+        letter-spacing: 0.02em;
+        font-weight: 700;
+      }
+
+      .hero p {
+        font-size: 1.05rem;
+        color: var(--text-muted);
+        margin-top: 0.75rem;
+        line-height: 1.7;
+      }
+
+      .hero-stats {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 1rem;
+        align-items: center;
+        justify-content: flex-start;
+      }
+
+      .chip {
+        background: rgba(255, 255, 255, 0.08);
+        border: 1px solid var(--border-soft);
+        padding: 0.85rem 1.2rem;
+        border-radius: 18px;
+        font-size: 0.95rem;
+        display: inline-flex;
+        gap: 0.5rem;
+        align-items: center;
+        color: var(--text-muted);
+      }
+
+      .chip strong {
+        font-size: 1.2rem;
+        color: var(--text-main);
+      }
+
+      main.exam-shell {
+        display: flex;
+        flex-direction: column;
+        gap: 1.5rem;
+      }
+
+      .control-panel {
+        background: var(--bg-card);
+        border: 1px solid var(--border-soft);
+        border-radius: 24px;
+        padding: clamp(1.25rem, 2vw, 2rem);
+        box-shadow: var(--shadow-card);
+        display: grid;
+        grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+        gap: 1.25rem;
+        align-items: center;
+      }
+
+      .progress-stack {
+        display: flex;
+        flex-direction: column;
+        gap: 0.75rem;
+      }
+
+      .progress-header {
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        font-weight: 600;
+        font-size: 1.1rem;
+      }
+
+      .progress-bar {
+        width: 100%;
+        height: 12px;
+        background: var(--bg-muted);
+        border-radius: 999px;
+        overflow: hidden;
+      }
+
+      .progress-bar span {
+        display: block;
+        height: 100%;
+        background: linear-gradient(90deg, var(--primary), #4ade80);
+        width: 0;
+        transition: width 0.35s ease;
+        border-radius: inherit;
+      }
+
+      .control-buttons {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 0.75rem;
+        justify-content: flex-end;
+      }
+
+      button {
+        font-family: inherit;
+        border: none;
+        cursor: pointer;
+        border-radius: 16px;
+        padding: 0.95rem 1.5rem;
+        font-size: 1rem;
+        font-weight: 600;
+        transition: transform 0.2s ease, opacity 0.2s ease;
+      }
+
+      button.primary {
+        background: var(--accent);
+        color: #fff;
+        box-shadow: 0 15px 30px rgba(249, 115, 22, 0.35);
+      }
+
+      .floating-submit {
+        position: fixed;
+        inset-inline-end: clamp(1rem, 4vw, 3rem);
+        bottom: 1.5rem;
+        z-index: 15;
+      }
+
+      button.ghost {
+        background: transparent;
+        border: 1px solid var(--border-soft);
+        color: var(--text-muted);
+      }
+
+      button:disabled {
+        opacity: 0.45;
+        cursor: not-allowed;
+        box-shadow: none;
+      }
+
+      button:not(:disabled):hover {
+        transform: translateY(-2px);
+      }
+
+      .question-list {
+        display: flex;
+        flex-direction: column;
+        gap: 1rem;
+      }
+
+      .question-card {
+        background: var(--bg-card);
+        border: 1px solid var(--border-soft);
+        border-radius: 24px;
+        padding: clamp(1.25rem, 2vw, 2rem);
+        box-shadow: var(--shadow-card);
+        position: relative;
+        overflow: hidden;
+      }
+
+      .question-card::after {
+        content: "";
+        position: absolute;
+        inset: 0;
+        pointer-events: none;
+        background: linear-gradient(120deg, rgba(6, 182, 212, 0.12), transparent 45%);
+        opacity: 0;
+        transition: opacity 0.3s ease;
+      }
+
+      .question-meta {
+        display: flex;
+        justify-content: space-between;
+        gap: 1.5rem;
+        align-items: flex-start;
+        margin-bottom: 1rem;
+      }
+
+      .question-meta h3 {
+        font-size: 1.35rem;
+      }
+
+      .question-meta .section-tag {
+        font-size: 0.9rem;
+        color: var(--text-muted);
+      }
+
+      .question-text {
+        font-size: 1.1rem;
+        margin-bottom: 1rem;
+        line-height: 1.7;
+        direction: ltr;
+        text-align: left;
+      }
+
+      .options {
+        display: flex;
+        flex-direction: column;
+        gap: 0.75rem;
+      }
+
+      .option {
+        display: flex;
+        align-items: center;
+        gap: 0.85rem;
+        background: var(--bg-muted);
+        border-radius: 16px;
+        padding: 0.75rem 1rem;
+        direction: ltr;
+        text-align: left;
+        border: 1px solid transparent;
+        transition: border-color 0.2s ease, background 0.2s ease;
+        position: relative;
+        padding-inline-end: 2.75rem;
+      }
+
+      .option input[type="radio"] {
+        width: 20px;
+        height: 20px;
+        accent-color: var(--primary);
+      }
+
+      .option label {
+        flex: 1;
+        cursor: pointer;
+        line-height: 1.6;
+      }
+
+      .option::after {
+        content: "";
+        position: absolute;
+        inset-inline-end: 1rem;
+        width: 14px;
+        height: 14px;
+        border-radius: 50%;
+        opacity: 0;
+        transform: scale(0.6);
+        transition: opacity 0.2s ease, transform 0.2s ease;
+      }
+
+      .option.correct::after {
+        opacity: 1;
+        transform: scale(1);
+        background: var(--success);
+        box-shadow: 0 0 0 6px rgba(34, 197, 94, 0.2);
+      }
+
+      .option.wrong::after {
+        opacity: 1;
+        transform: scale(1);
+        background: var(--error);
+        box-shadow: 0 0 0 6px rgba(239, 68, 68, 0.2);
+      }
+
+      .question-card.correct {
+        border-color: rgba(34, 197, 94, 0.6);
+      }
+
+      .question-card.correct::after {
+        opacity: 1;
+      }
+
+      .question-card.incorrect {
+        border-color: rgba(239, 68, 68, 0.6);
+      }
+
+      .question-card.incorrect::after {
+        opacity: 0.7;
+        background: linear-gradient(120deg, rgba(239, 68, 68, 0.15), transparent 55%);
+      }
+
+      .result-panel {
+        background: linear-gradient(120deg, rgba(34, 197, 94, 0.08), rgba(6, 182, 212, 0.1));
+        border: 1px solid rgba(34, 197, 94, 0.3);
+        border-radius: 28px;
+        padding: clamp(1.5rem, 2.5vw, 2.5rem);
+        box-shadow: var(--shadow-card);
+        display: grid;
+        grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+        gap: 1.5rem;
+        align-items: center;
+      }
+
+      .result-panel.hidden {
+        display: none;
+      }
+
+      .score-badge {
+        border-radius: 24px;
+        padding: 1.5rem;
+        background: rgba(15, 118, 110, 0.25);
+        border: 1px solid rgba(14, 165, 233, 0.2);
+        text-align: center;
+      }
+
+      .score-badge h4 {
+        margin-bottom: 0.5rem;
+        color: var(--text-muted);
+      }
+
+      .score-main {
+        font-size: 2.6rem;
+        font-weight: 700;
+      }
+
+      .score-percent {
+        font-size: 1.2rem;
+        color: var(--text-muted);
+      }
+
+      .review-list {
+        list-style: none;
+        max-height: 220px;
+        overflow: auto;
+        direction: ltr;
+        text-align: left;
+        border: 1px solid var(--border-soft);
+        border-radius: 18px;
+        padding: 1rem;
+        background: rgba(2, 6, 23, 0.35);
+      }
+
+      .review-list li + li {
+        margin-top: 0.75rem;
+      }
+
+      .review-list span {
+        display: inline-block;
+        margin-right: 0.35rem;
+      }
+
+      .badge {
+        display: inline-flex;
+        padding: 0.2rem 0.65rem;
+        background: rgba(255, 255, 255, 0.12);
+        border-radius: 12px;
+        font-size: 0.85rem;
+      }
+
+      .review-list .correct {
+        color: var(--success);
+      }
+
+      .review-list .incorrect {
+        color: var(--error);
+      }
+
+      .empty-state {
+        padding: 2rem;
+        text-align: center;
+        border: 1px dashed var(--border-soft);
+        border-radius: 24px;
+        background: rgba(2, 6, 23, 0.4);
+        font-size: 1.1rem;
+      }
+
+      @media (max-width: 768px) {
+        body {
+          padding: 1.5rem 1rem 4.5rem;
+        }
+
+        .question-meta {
+          flex-direction: column;
+        }
+
+        .control-buttons {
+          justify-content: stretch;
+        }
+
+        .control-buttons button {
+          flex: 1;
+        }
+
+        .floating-submit {
+          inset-inline-start: 1rem;
+          inset-inline-end: 1rem;
+          bottom: 1rem;
+          width: auto;
+        }
+
+        .review-list {
+          max-height: 160px;
+        }
+      }
+    </style>
+  </head>
+  <body>
+    <div class="layout">
+      <header class="hero">
+        <div>
+          <h1 class="title">منصة اختبار شاملة في Software Testing</h1>
+          <p>
+            اختبر نفسك بواقع 100 سؤال متعدد الخيارات مأخوذة بالكامل من ملف
+            المراجعة الأصلي، وشاهد نتيجتك فور الانتهاء مع تقرير تفصيلي بالنقاط التي
+            تحتاج إلى تعزيزها.
+          </p>
+        </div>
+        <div class="hero-stats">
+          <div class="chip">
+            <span>عدد الأسئلة</span>
+            <strong id="total-questions">0</strong>
+          </div>
+          <div class="chip">
+            <span>مدة مقترحة</span>
+            <strong>45 دقيقة</strong>
+          </div>
+          <div class="chip">
+            <span>المستوى المستهدف</span>
+            <strong>QA / SDET</strong>
+          </div>
+        </div>
+      </header>
+
+      <main class="exam-shell">
+        <section class="control-panel">
+          <div class="progress-stack">
+            <div class="progress-header">
+              <span>التقدم الحالي</span>
+              <span id="progress-value">0 / 0</span>
+            </div>
+            <div class="progress-bar" aria-hidden="true">
+              <span id="progress-bar-fill"></span>
+            </div>
+            <p class="progress-note">
+              يمكنك إنهاء الاختبار بعد الإجابة عن أول سؤال وسيتم اعتبار الباقي غير مجاب.
+            </p>
+          </div>
+          <div class="control-buttons">
+            <button id="submit-btn" class="primary floating-submit" disabled>إنهاء الاختبار</button>
+            <button id="retry-btn" class="ghost" disabled>إعادة المحاولة</button>
+          </div>
+        </section>
+
+        <section id="questions" class="question-list" aria-live="polite"></section>
+
+        <section id="result-panel" class="result-panel hidden" aria-live="polite">
+          <div class="score-badge">
+            <h4>نتيجتك النهائية</h4>
+            <div class="score-main" id="score-value">0 / 0</div>
+            <div class="score-percent" id="score-percent">0%</div>
+            <p id="score-remark">ابدأ الاختبار لتحصل على ملاحظاتك.</p>
+          </div>
+          <div>
+            <h4>ملخص التصحيح</h4>
+            <ul id="review-list" class="review-list"></ul>
+          </div>
+        </section>
+      </main>
+    </div>
+
+    <script src="questions-data.js"></script>
+    <script>
+      (function () {
+        const dataset = Array.isArray(window.QUESTIONS) ? window.QUESTIONS : [];
+        const total = dataset.length;
+
+        const container = document.getElementById("questions");
+        const progressValue = document.getElementById("progress-value");
+        const progressBar = document.getElementById("progress-bar-fill");
+        const submitBtn = document.getElementById("submit-btn");
+        const retryBtn = document.getElementById("retry-btn");
+        const resultPanel = document.getElementById("result-panel");
+        const scoreValue = document.getElementById("score-value");
+        const scorePercent = document.getElementById("score-percent");
+        const scoreRemark = document.getElementById("score-remark");
+        const reviewList = document.getElementById("review-list");
+        const totalTag = document.getElementById("total-questions");
+        const answers = new Map();
+        let examLocked = false;
+
+        if (!total) {
+          container.innerHTML = '<div class="empty-state">تعذر تحميل الأسئلة من الملف المرفق.</div>';
+          submitBtn.disabled = true;
+          return;
+        }
+
+        totalTag.textContent = total;
+        renderQuestions();
+        updateProgress();
+
+        container.addEventListener("change", (event) => {
+          const field = event.target;
+          if (!field.matches("input[type='radio']")) return;
+          const questionId = Number(field.dataset.questionId);
+          answers.set(questionId, field.value);
+          updateProgress();
+        });
+
+        submitBtn.addEventListener("click", () => {
+          if (examLocked || answers.size === 0) return;
+          examLocked = true;
+          let correctAnswers = 0;
+          reviewList.innerHTML = "";
+
+          dataset.forEach((item) => {
+            const userAnswer = answers.get(item.id);
+            const isCorrect = userAnswer === item.answer;
+            if (isCorrect) correctAnswers += 1;
+            const card = container.querySelector(`[data-question-id="${item.id}"]`);
+            if (card) {
+              card.classList.remove("correct", "incorrect");
+              card.classList.add(isCorrect ? "correct" : "incorrect");
+              const optionBlocks = card.querySelectorAll(".option");
+              optionBlocks.forEach((block) => block.classList.remove("correct", "wrong"));
+              const correctBlock = card.querySelector(`.option[data-option-label="${item.answer}"]`);
+              if (correctBlock) correctBlock.classList.add("correct");
+              if (userAnswer && userAnswer !== item.answer) {
+                const wrongBlock = card.querySelector(`.option[data-option-label="${userAnswer}"]`);
+                if (wrongBlock) wrongBlock.classList.add("wrong");
+              }
+            }
+            const li = document.createElement("li");
+            const userOption = item.options.find((option) => option.label === userAnswer);
+            const userBadge = userAnswer
+              ? userOption
+                ? `${userAnswer} – ${userOption.text}`
+                : userAnswer
+              : "لم يتم الإجابة";
+            li.innerHTML = `Q${item.id}: <span class="${isCorrect ? "correct" : "incorrect"}">${
+              isCorrect ? "إجابة صحيحة" : "إجابة خاطئة"
+            }</span><span class="badge">الصحيح: ${item.answer}</span><span class="badge">إجابتك: ${userBadge}</span>`;
+            reviewList.appendChild(li);
+          });
+
+          const percent = Math.round((correctAnswers / total) * 100);
+          scoreValue.textContent = `${correctAnswers} / ${total}`;
+          scorePercent.textContent = `${percent}%`;
+          if (percent >= 85) {
+            scoreRemark.textContent = "⚡ مستوى محترف في اختبار البرمجيات.";
+          } else if (percent >= 70) {
+            scoreRemark.textContent = "👏 نتيجة جيدة، استمر في تحسين سرعة ودقة التحليل.";
+          } else {
+            scoreRemark.textContent = "📚 راجع الأساسيات وحاول مرة أخرى بعد مذاكرة أعمق.";
+          }
+
+          resultPanel.classList.remove("hidden");
+          retryBtn.disabled = false;
+          lockExam(true);
+          updateProgress();
+          resultPanel.scrollIntoView({ behavior: "smooth", block: "center" });
+        });
+
+        retryBtn.addEventListener("click", () => {
+          answers.clear();
+          container.innerHTML = "";
+          resultPanel.classList.add("hidden");
+          retryBtn.disabled = true;
+          examLocked = false;
+          lockExam(false);
+          renderQuestions();
+          updateProgress();
+          window.scrollTo({ top: 0, behavior: "smooth" });
+        });
+
+        function renderQuestions() {
+          const fragment = document.createDocumentFragment();
+          dataset.forEach((item, index) => {
+            const card = document.createElement("article");
+            card.className = "question-card";
+            card.dataset.questionId = item.id;
+            const questionNumber = String(index + 1).padStart(2, "0");
+            card.innerHTML = `
+              <div class="question-meta">
+                <div>
+                  <span class="badge">سؤال ${questionNumber}</span>
+                  <h3>Q${item.id}</h3>
+                </div>
+                <div class="section-tag">${item.section}</div>
+              </div>
+              <p class="question-text">${item.prompt}</p>
+              <div class="options">
+                ${item.options
+                  .map(
+                    (option) => `
+                      <div class="option" data-option-label="${option.label}">
+                        <input type="radio" id="q${item.id}-${option.label}" name="question-${item.id}" value="${option.label}" data-question-id="${item.id}" />
+                        <label for="q${item.id}-${option.label}"><strong>${option.label}.</strong> ${option.text}</label>
+                      </div>
+                    `
+                  )
+                  .join("")}
+              </div>
+            `;
+            fragment.appendChild(card);
+          });
+          container.appendChild(fragment);
+        }
+
+        function updateProgress() {
+          const answered = answers.size;
+          progressValue.textContent = `${answered} / ${total}`;
+          progressBar.style.width = `${(answered / total) * 100}%`;
+          submitBtn.disabled = examLocked || answered === 0;
+        }
+
+        function lockExam(state) {
+          container.querySelectorAll("input[type='radio']").forEach((input) => {
+            input.disabled = state;
+          });
+        }
+      })();
+    </script>
+  </body>
+</html>
